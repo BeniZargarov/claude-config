@@ -21,4 +21,5 @@ Backup of my Claude Code agents and skills, synced with `/update-skills`.
 | [linkedin-post](skills/linkedin-post/SKILL.md) | Write a strong, authentic LinkedIn post about a project, milestone, course, certificate or job news. |
 | [project-showcase](skills/project-showcase/SKILL.md) | Turn any project into resume bullets, a portfolio card, and an interview pitch. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Write or improve a README for any repo so recruiters and developers understand it fast. |
+| [study-guide](skills/study-guide/SKILL.md) | Turn lecture slides/PDFs into a complete, very visual study-guide PDF in Beni's OS-guide style. |
 | [update-skills](skills/update-skills/SKILL.md) | Sync and back up the user's whole Claude config (skills and agents) into the claude-config repo, then commit and push. Run only when the user types /update-skills. |
