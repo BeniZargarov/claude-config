@@ -1,11 +1,13 @@
 ---
 name: study-guide
-description: Turn lecture slides/PDFs into a complete, very visual study-guide PDF in Beni's OS-guide style. Use for /study-guide or any request for a study guide from course files.
+description: Turn any course PDFs (slides, notes, books, scans, handwritten, exams) into a complete, very visual study-guide PDF in Beni's OS-guide style. Use for /study-guide or any study-guide request.
 ---
 
 # /study-guide
 
-Build a study-guide PDF from the lecture files the user sends, in the exact style of the Operating Systems guides ("OS_Study_Guide_Processes_and_Scheduling", "OS_Study_Guide_Memory_Virtualization"). The user learns from this PDF **instead of attending class**, so nothing from the slides may be missing, and it must be very visual, with the slide images themselves embedded.
+Build a study-guide PDF from the lecture files the user sends, in the exact style of the Operating Systems guides ("OS_Study_Guide_Processes_and_Scheduling", "OS_Study_Guide_Memory_Virtualization"). The user learns from this PDF **instead of attending class**, so nothing from the source material may be missing, and it must be very visual: slide images are embedded for slide decks, and figures, tables and diagrams are embedded for other material.
+
+The sources can be **any kind of PDF** (or other file): slide decks, slide handouts with several slides per page, lecture notes, textbook chapters or whole books, academic papers, scanned pages, phone photos of a whiteboard, handwritten notes, exercise sheets, past exams and solutions, or a mix inside one file. They may be in English, Hebrew, or both. Never refuse a file because of its format. Work out how to read it (Step 1), and tell the user only about parts that truly couldn't be read.
 
 ## Step 0: Gate checks (do these before anything else)
 
@@ -21,16 +23,37 @@ Build a study-guide PDF from the lecture files the user sends, in the exact styl
 
 Work on copies in the working directory. Each source file becomes one **lecture**, which becomes one **Part**. If a single file clearly holds several lectures, split it.
 
-- **PDF slides:** `pdftotext -layout` for the text, and `pdftoppm -png -r 110` to get one image per slide.
+- **Tools:** `pdfinfo`, `pdffonts`, `pdftotext`, `pdftoppm`, `pdfimages` (poppler), `qpdf`, and Python `pymupdf` / `pdfplumber` (`pip install --break-system-packages pymupdf pdfplumber` if they're missing). Install `tesseract-ocr` + `tesseract-ocr-heb` if available, but OCR is optional, because you can always read rendered page images directly.
+- **Profile each PDF first, page by page, since one file can mix kinds.** Use `pdfinfo` for page count, size, orientation and encryption, `pdffonts` to see if there is a text layer, and the outline/bookmarks (`fitz.open(f).get_toc()`). Check the characters per page from `pdftotext`, and look at a low-res render of a sample of pages. Then sort every page into one of the types below and handle it that way:
+
+| What it is | How to spot it | How to handle it |
+|---|---|---|
+| **Slides** | Landscape 4:3/16:9, little text per page | `pdftotext -layout` for the text, one image per slide (`pdftoppm -png -r 110`) |
+| **Slide handout** (2/4/6-up) | Portrait page holding a grid of slide frames | Detect the grid, crop **each slide** out individually, and treat it as a slide |
+| **Regular document** (notes, chapter, handout) | Portrait, running text, headings | Extract text page by page (`pdftotext -layout -f N -l N`), and keep the heading structure as the skeleton of the Part. Don't embed whole pages: crop the figures, diagrams, tables and code (`pdfimages -png`, or render at 150 dpi and crop with Pillow) |
+| **Two-column paper / book** | Text in two columns, so `-layout` output interleaves | Extract each column separately (`pdftotext -x -y -W -H` crop boxes, or pymupdf blocks sorted per column) |
+| **Long book** (>100 pages) | Many pages, usually has an outline | Split into Parts by the outline/chapters, process one chunk at a time, and only cover the chapters the user sent or named |
+| **Scanned / image-only** | `pdffonts` empty or near-zero text | Render at 150–200 dpi and read the images (OCR `heb+eng` if installed). Proofread the result |
+| **Handwritten notes / photos** | Image-only, handwriting, skewed photos | Render at 200 dpi, read the images directly, transcribe carefully, and mark unreadable bits as `[unclear]` and list them for the user |
+| **Exercise sheet / past exam / solutions** | Numbered questions, points, "שאלה", "Solution" | Feed the **Practice** section with the real questions (cite where they're from). Use the provided solutions, and solve any that have none |
+| **Math / formula heavy** | Many symbols, equations | Rebuild formulas with KaTeX (`npm i katex`, render to HTML at build time), or embed cropped images of complex equations |
+| **Tables / forms / exported spreadsheets** | Grid layout | Rebuild as HTML tables (`pdfplumber` `extract_tables`) and check them against the render |
+| **Annotated by lecturer/student** | Highlights, comments, pen marks | Read annotations with pymupdf (`page.annots()`). Treat highlights and comments as "important", and turn them into ★ key-point callouts |
+
+- **Hebrew check:** read a few extracted Hebrew lines. If the text comes out reversed (letters or words backwards, the visual-order storage some PDFs use), don't trust that text layer. Read the rendered page images instead, and fix the order before writing.
+- **Problem files:** if a file is encrypted with no open password, use `qpdf --decrypt`. If it needs a password, ask the user for it. If a file is corrupt, try `qpdf --qdf` or `mutool clean` to repair it. If it still fails, render whatever pages work and report the rest.
+- **Images (JPG/PNG):** read them directly as scanned pages.
 - **PPTX:** convert to PDF with `soffice --headless --convert-to pdf`, then treat it as a PDF. Also pull the speaker notes with python-pptx.
 - **DOCX / notes:** extract the text. Embedded images go in where relevant.
-- Make a **slide inventory** (`lecture, slide#, title, key content`) and keep it. It's the checklist for full coverage.
+- Make a **source inventory** and keep it. It's the checklist for full coverage. For slides, list `lecture, slide#, title, key content`. For everything else, list `lecture, page/section, heading, key content`, with one row per section or subsection, plus every figure, table and exercise.
 
 ## Step 2: Plan the guide
 
 - Order the lectures. For each one, pick a title and 3–5 key topics (these go on the cover rows).
 - Group the slides into numbered sections (N.1, N.2 …) that follow the order of the slides.
 - Every slide must be covered: explained in prose, and with its image embedded when it carries a diagram, table, code, graph, or dense layout. Pure title or agenda slides can be skipped as images, but their content must still appear.
+- For non-slide sources, every section must be covered, and every figure and table must be embedded or rebuilt. Restructure long prose into the guide's visual blocks (callouts, cards, tables, flow boxes) instead of copying paragraphs, so the guide is as visual as the slide-based ones.
+- If the subtitle's "explained slide by slide" doesn't fit (no slides), use "Everything from N lectures/chapters, fully explained" (Hebrew: "כל החומר מ-N פרקים, מוסבר במלואו").
 - Explain, don't just transcribe. Say *why* things work, add intuition, worked examples, and the pitfalls students hit. Keep the lecturer's terminology.
 
 ## Step 3: Document structure (fixed)
@@ -48,7 +71,7 @@ Work on copies in the working directory. Each source file becomes one **lecture*
 3. **One Part per lecture, each starting on a new page**
    - A navy rounded header box with an orange `PART N` kicker (Hebrew: `חלק N`), then the lecture title and a one-line description
    - Numbered h2 sections (`N.1`, `N.2` …) with an orange underline
-   - Slide images inside `figure.slide` with a shadow and an italic caption `Slide N — …` (Hebrew: `שקף N — …`), often in a two-column layout (`.two-col`) beside the explanation
+   - Slide images inside `figure.slide` with a shadow and an italic caption `Slide N — …` (Hebrew: `שקף N — …`), often in a two-column layout (`.two-col`) beside the explanation. For non-slide sources, use the same figure style with the caption `Figure N (p. X) — …` (Hebrew: `איור N (עמ' X) — …`)
    - Callouts used generously: 💡 tip, ⚠ warning, ★ key point, and the grey definition box
    - Coloured cards side by side (navy / teal / orange / purple) to compare concepts
    - Dark-navy code blocks, tables with navy header rows
@@ -116,10 +139,10 @@ Callout markup: `<div class="callout tip"><span class="lbl">💡 Tip</span>…</
 
 ## Step 5: Verify before delivering
 
-- **Coverage:** go through the slide inventory and confirm every slide's content is in the guide. Fix any gaps.
+- **Coverage:** go through the source inventory and confirm every slide, section, figure, table and exercise is in the guide. Fix any gaps.
 - **Visual check:** rasterize the cover, page 2, the start of one Part, a page with a two-column slide, and the practice section (`pdftoppm -r 60 -f N -l N`), then look at them. Check that fonts loaded (no boxes/tofu, Hebrew shapes correctly), images aren't cut across pages, the cover is full-bleed with no page number, and page numbers are centered.
 - In Hebrew guides, confirm the text runs right-to-left and the code blocks stay left-to-right.
 
 ## Step 6: Deliver
 
-Send the PDF with SendUserFile. In one or two lines, give the page count and the lectures covered, and point out any slide that couldn't be read (for example, a scanned slide with no text that you described from its image).
+Send the PDF with SendUserFile. In one or two lines, give the page count and the lectures covered, and point out anything that couldn't be fully read (`[unclear]` handwriting, damaged pages, a password-protected file).
