@@ -1,0 +1,14 @@
+{
+ "ops": [
+  {
+   "op": "merge",
+   "path": "team/claude",
+   "data": {
+    "name": "Claude",
+    "icon": "spark",
+    "color": "#d97757",
+    "order": 0
+   }
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+/* PC file tree (IntelliJ Project panel look). Every rule is scoped under #tree-root. */
+#tree-root{
+  --tr-panel:light-dark(#ffffff,#1e1f22);
+  --tr-head:light-dark(#f7f8fa,#2b2d30);
+  --tr-line:light-dark(#ebecf0,#393b40);
+  --tr-text:light-dark(#000000,#dfe1e5);
+  --tr-muted:light-dark(#818594,#868a91);
+  --tr-hover:light-dark(#edf0f6,#2b2d30);
+  --tr-sel:light-dark(#d5e1ff,#2e436e);
+  --tr-sel-dim:light-dark(#dfe1e5,#393b40);
+  --tr-focus:light-dark(#3574f0,#548af7);
+  --tr-guide:light-dark(#e6e7ea,#323438);
+  --tr-hl:light-dark(#fbe28f,#7a6420);
+  --tr-input:light-dark(#ffffff,#1e1f22);
+  --tr-warn:light-dark(#a46704,#d6ae58);
+  --tr-err:light-dark(#d1293d,#f0807c);
+  --fd-f:light-dark(#ebecf0,#43454a);   --fd-s:light-dark(#6c707e,#ced0d6);
+  --src-f:light-dark(#e7effd,#25324d);  --src-s:light-dark(#3574f0,#548af7);
+  --res-f:light-dark(#fff6de,#3d3223);  --res-s:light-dark(#c27d04,#d6ae58);
+  --tst-f:light-dark(#e6f7e9,#253627);  --tst-s:light-dark(#208a3c,#57965c);
+  --exc-f:light-dark(#fff4eb,#45322b);  --exc-s:light-dark(#e66d17,#e08855);
+  --pg-f:light-dark(#ffffff,#2b2d30);   --pg-s:light-dark(#6c707e,#ced0d6);
+  --blue-f:light-dark(#e7effd,#25324d); --blue-s:light-dark(#3574f0,#548af7);
+  --tr-orange:light-dark(#e66d17,#e08855);
+  --tr-green:light-dark(#208a3c,#57965c);
+  --tr-brown:light-dark(#a8683a,#c98f5e);
+  color:var(--tr-text);
+  font:13px/1.4 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-width:0;
+}
+#tree-root *,#tree-root *::before,#tree-root *::after{box-sizing:border-box}
+#tree-root .tr-win{background:var(--tr-panel);border:1px solid var(--tr-line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0;height:100%;min-width:0}
+#tree-root .tr-bar{display:flex;align-items:center;gap:4px;background:var(--tr-head);border-bottom:1px solid var(--tr-line);padding:4px 6px 4px 10px;min-height:44px;flex:none}
+#tree-root .tr-title{font-weight:600;display:flex;align-items:center;gap:4px;white-space:nowrap;padding:4px 6px;border-radius:5px}
+#tree-root .tr-title svg{width:12px;height:12px;color:var(--tr-muted)}
+#tree-root .tr-sp{flex:1}
+#tree-root .tr-search{position:relative;flex:0 1 180px;min-width:90px}
+#tree-root .tr-search input{width:100%;height:32px;border:1px solid var(--tr-line);background:var(--tr-input);color:var(--tr-text);border-radius:5px;padding:0 8px 0 26px;font:inherit;margin:0}
+#tree-root .tr-search input:focus{outline:2px solid var(--tr-focus);outline-offset:-1px;border-color:transparent}
+#tree-root .tr-search svg{position:absolute;left:7px;top:9px;width:14px;height:14px;color:var(--tr-muted);pointer-events:none}
+#tree-root .tr-btn{width:36px;height:36px;border:0;margin:0;padding:0;background:none;color:var(--tr-muted);border-radius:5px;display:grid;place-items:center;cursor:pointer;flex:none}
+#tree-root .tr-btn:hover{background:var(--tr-hover);color:var(--tr-text)}
+#tree-root .tr-btn:focus-visible{outline:2px solid var(--tr-focus);outline-offset:-2px}
+#tree-root .tr-btn svg{width:16px;height:16px}
+#tree-root .tr-msg{padding:6px 12px;font-size:12px;color:var(--tr-muted);border-bottom:1px solid var(--tr-line);flex:none}
+#tree-root .tr-msg.tr-warn{color:var(--tr-warn)}
+#tree-root .tr-msg.tr-err{color:var(--tr-err)}
+#tree-root .tr-msg[hidden],#tree-root .tr-empty[hidden]{display:none}
+#tree-root .tr-tree{flex:1;min-height:0;overflow:auto;padding:4px 0;outline:none;position:relative}
+#tree-root .tr-rows{display:inline-block;min-width:100%}
+#tree-root .tr-row{position:relative;display:flex;align-items:center;height:24px;padding-right:12px;white-space:nowrap;cursor:default;user-select:none;-webkit-user-select:none}
+#tree-root .tr-row:hover{background:var(--tr-hover)}
+#tree-root .tr-row.tr-sel{background:var(--tr-sel-dim)}
+#tree-root .tr-tree:focus .tr-row.tr-sel{background:var(--tr-sel)}
+#tree-root .tr-tree:focus-visible .tr-row.tr-sel{box-shadow:inset 0 0 0 1px var(--tr-focus)}
+#tree-root .tr-g{position:absolute;top:0;bottom:0;width:1px;background:var(--tr-guide)}
+#tree-root .tr-chev{width:16px;height:16px;flex:none;display:grid;place-items:center;color:var(--tr-muted);transition:transform .12s}
+#tree-root .tr-chev svg{width:12px;height:12px}
+#tree-root .tr-open>.tr-chev{transform:rotate(90deg)}
+#tree-root .tr-ic{width:16px;height:16px;flex:none;margin:0 6px 0 2px}
+#tree-root .tr-name{overflow:visible}
+#tree-root .tr-path{color:var(--tr-muted);margin-left:8px}
+#tree-root .tr-note .tr-name{color:var(--tr-muted);font-style:italic}
+#tree-root .tr-hidden-f .tr-name{color:var(--tr-muted)}
+#tree-root .tr-exc .tr-name{color:var(--tr-orange)}
+#tree-root mark{background:var(--tr-hl);color:inherit;border-radius:2px;padding:0}
+#tree-root .tr-empty{padding:40px 20px;text-align:center;color:var(--tr-muted);white-space:normal}
+#tree-root .tr-foot{border-top:1px solid var(--tr-line);background:var(--tr-head);padding:6px 12px;font-size:12px;color:var(--tr-muted);flex:none}
+#tree-root .tr-foot b{font-weight:500;color:var(--tr-text)}
+@media (pointer:coarse){
+  #tree-root .tr-btn{width:44px;height:44px}
+  #tree-root .tr-search input{height:40px}
+  #tree-root .tr-search svg{top:13px}
+  #tree-root .tr-row{height:32px}
+}
+@media (max-width:480px){#tree-root .tr-title{padding:4px 2px}}
+@media (prefers-reduced-motion:reduce){#tree-root .tr-chev{transition:none}}

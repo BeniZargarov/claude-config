@@ -1,0 +1,38 @@
+#agents-root{--amb:light-dark(#e09a00,#ffc247);--off:light-dark(#9aa0b4,#5d647c);font:16px/1.5 Rubik,system-ui,sans-serif;color:var(--ink)}
+#agents-root *{box-sizing:border-box;min-width:0}
+#agents-root .ag-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 14px}
+#agents-root #ag-sum{margin:0;font-size:18px}
+#agents-root .seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+#agents-root .seg button{font:500 15px Rubik,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--pen);background:var(--bg);color:var(--pen);cursor:pointer}
+#agents-root .seg button[aria-pressed=true]{background:var(--pen);color:var(--on)}
+#agents-root .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+#agents-root .card{background:var(--card);border:2px solid var(--pen);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+#agents-root .card.done{border-style:dashed;opacity:.85}
+#agents-root .top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+#agents-root .ico{width:44px;height:44px;flex:none;border-radius:10px;background:var(--bg);border:2px solid var(--c,var(--pen));color:var(--c,var(--pen));display:grid;place-items:center}
+#agents-root .ico svg{width:24px;height:24px}
+
+#agents-root .light{width:14px;height:14px;flex:none;border-radius:50%;background:var(--off)}
+#agents-root .light.run{background:var(--go);box-shadow:0 0 6px 2px color-mix(in srgb,var(--go) 55%,transparent);animation:ag-glow 2s ease-in-out infinite}
+#agents-root .light.bad{background:var(--red)}
+@keyframes ag-glow{50%{box-shadow:0 0 14px 6px color-mix(in srgb,var(--go) 70%,transparent);opacity:.8}}
+#agents-root h3{font-family:"Playpen Sans Hebrew",Rubik,cursive;line-height:1.1;margin:0;font-size:21px;flex:1;overflow-wrap:anywhere}
+#agents-root .st{font-size:14px;font-weight:500;color:var(--soft)}
+#agents-root .card p{margin:0;overflow-wrap:anywhere}
+#agents-root .meta{font-size:14px;color:var(--soft)}
+#agents-root .empty{grid-column:1/-1;border:2px dashed var(--pen);border-radius:12px;padding:28px;text-align:center;color:var(--soft)}
+#agents-root .now{border-left:4px solid var(--go);padding-left:10px}
+#agents-root .hist{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+#agents-root .hist li{border-top:1px solid var(--rule);padding-top:6px;overflow-wrap:anywhere}
+#agents-root .hist b{font-weight:600}
+#agents-root .lbl{font-size:13px;color:var(--soft);margin:4px 0 0}
+#agents-root details summary{cursor:pointer;color:var(--pen);font-size:14px;min-height:44px;display:flex;align-items:center}
+#agents-root :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){#agents-root .light.run{animation:none}}
+
+/* Free: coloured shape on a theme tile. Working: coloured tile, shape in the theme colour. */
+#agents-root .ico.busy{background:var(--c,var(--pen));color:var(--bg)}
+/* Claude's crown: a small gold crown sitting on the top edge of the tile. */
+#agents-root .ico{position:relative}
+#agents-root .ico .crown{position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-8deg);width:22px;height:15px;line-height:0}
+#agents-root .ico .crown svg{width:22px;height:15px;fill:#f2b705;stroke:var(--bg);stroke-width:1.6;stroke-linejoin:round;paint-order:stroke}

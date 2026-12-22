@@ -35,7 +35,7 @@ Work on copies in the working directory. Each source file becomes one **lecture*
 | **Long book** (>100 pages) | Many pages, usually has an outline | Split into Parts by the outline/chapters, process one chunk at a time, and only cover the chapters the user sent or named |
 | **Scanned / image-only** | `pdffonts` empty or near-zero text | Render at 150–200 dpi and read the images (OCR `heb+eng` if installed). Proofread the result |
 | **Handwritten notes / photos** | Image-only, handwriting, skewed photos | Render at 200 dpi, read the images directly, transcribe carefully, and mark unreadable bits as `[unclear]` and list them for the user |
-| **Exercise sheet / past exam / solutions** | Numbered questions, points, "שאלה", "Solution" | Feed the **Practice** section with the real questions (cite where they're from). Use the provided solutions, and solve any that have none |
+| **Exercise sheet / past exam / solutions** | Numbered questions, points, "שאלה", "Solution" | Teach them inside the relevant Part as worked examples (cite where they're from). Use the provided solutions, and solve any that have none |
 | **Math / formula heavy** | Many symbols, equations | Rebuild formulas with KaTeX (`npm i katex`, render to HTML at build time), or embed cropped images of complex equations |
 | **Tables / forms / exported spreadsheets** | Grid layout | Rebuild as HTML tables (`pdfplumber` `extract_tables`) and check them against the render |
 | **Annotated by lecturer/student** | Highlights, comments, pen marks | Read annotations with pymupdf (`page.annots()`). Treat highlights and comments as "important", and turn them into ★ key-point callouts |
@@ -76,7 +76,8 @@ Work on copies in the working directory. Each source file becomes one **lecture*
    - Coloured cards side by side (navy / teal / orange / purple) to compare concepts
    - Dark-navy code blocks, tables with navy header rows
    - The Part ends with a **summary table** (concept | what it is | why it matters)
-4. **PRACTICE · Test yourself** (Hebrew: `תרגול · בדוק את עצמך`): a final section of Q&A cards, each with a teal `Q1` tag, the question, and a bold "Answer:" (Hebrew: "תשובה:") with a full explanation. Aim for about 4–8 questions per lecture, mixing conceptual questions, calculations/traces, and "what goes wrong if…" questions.
+
+The guide ends after the last Part. Do **not** add a practice / test-yourself / Q&A section (practice questions are the exam-ta skill's job).
 
 ## Step 4: Build (HTML → PDF with headless Chrome)
 
@@ -130,9 +131,6 @@ figure.slide figcaption{font-style:italic;font-size:9pt;color:var(--muted);margi
 pre{background:#14203d;color:#e6ecff;border-radius:8px;padding:3mm 4mm;font:9pt/1.45 'JetBrains Mono',Consolas,monospace;direction:ltr;text-align:left;white-space:pre-wrap;break-inside:avoid}
 table{width:100%;border-collapse:collapse;margin:3mm 0;font-size:9.5pt;break-inside:avoid}
 th{background:var(--navy);color:#fff;text-align:start;padding:2mm}td{padding:2mm;border-bottom:1px solid #e3e7ee}tr:nth-child(even) td{background:#f7f9fc}
-.qa{border:1px solid #dfe5ee;border-radius:8px;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}
-.qtag{display:inline-block;background:var(--teal);color:#fff;font-weight:800;border-radius:4px;padding:.3mm 2mm;margin-inline-end:2mm}
-.qa .ans b:first-child{color:var(--navy)}
 ```
 
 Callout markup: `<div class="callout tip"><span class="lbl">💡 Tip</span>…</div>`. Use the `warn` class with ⚠ Watch out, `key` with ★ Key point, and `def` with Definition (Hebrew labels: טיפ, שימו לב, נקודת מפתח, הגדרה).
@@ -140,7 +138,7 @@ Callout markup: `<div class="callout tip"><span class="lbl">💡 Tip</span>…</
 ## Step 5: Verify before delivering
 
 - **Coverage:** go through the source inventory and confirm every slide, section, figure, table and exercise is in the guide. Fix any gaps.
-- **Visual check:** rasterize the cover, page 2, the start of one Part, a page with a two-column slide, and the practice section (`pdftoppm -r 60 -f N -l N`), then look at them. Check that fonts loaded (no boxes/tofu, Hebrew shapes correctly), images aren't cut across pages, the cover is full-bleed with no page number, and page numbers are centered.
+- **Visual check:** rasterize the cover, page 2, the start of one Part, a page with a two-column slide, and the last page (`pdftoppm -r 60 -f N -l N`), then look at them. Check that fonts loaded (no boxes/tofu, Hebrew shapes correctly), images aren't cut across pages, the cover is full-bleed with no page number, and page numbers are centered.
 - In Hebrew guides, confirm the text runs right-to-left and the code blocks stay left-to-right.
 
 ## Step 6: Deliver
