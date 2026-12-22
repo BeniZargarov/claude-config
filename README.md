@@ -1,14 +1,6 @@
 # claude-config
 
-Backup of my Claude Code agents and skills, synced with `/update-skills`.
-
-## Agents
-
-| Agent | Description |
-|---|---|
-| [code-reviewer](agents/code-reviewer.md) | Reviews code for bugs, security issues and readability, then fixes the important problems. |
-| [gif-maker](agents/gif-maker.md) | Creates small, high-quality GIFs (and MP4/WebM loops) for landing pages and READMEs from screen recordings, videos, or web pages. |
-| [programmer](agents/programmer.md) | Implements features, fixes bugs, and writes code in any project. |
+Backup of my Claude Code skills, synced with `/update-skills`.
 
 ## Skills
 
