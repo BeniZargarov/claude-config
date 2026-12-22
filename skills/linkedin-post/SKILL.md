@@ -29,7 +29,7 @@ description: Write a strong, authentic LinkedIn post about a project, milestone,
 
 ## Output
 - Give 2 versions: one **story-driven** and one **short and direct**.
-- Suggest a visual for the post, such as a demo GIF (the gif-maker agent can make one) or a screenshot.
+- Suggest a visual for the post, such as a demo GIF or a screenshot.
 
 ## Process the user likes (from the HandWritingHelper post, 2026-12-19)
 Work in three steps, and finish each before starting the next:
